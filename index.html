@@ -306,6 +306,11 @@ const dayProblemSets={
 {name:"函数值积分",description:"用梯形法近似计算 x*x 在区间 [a,b] 上的积分，分成 n 个小区间，输出三位小数。",input:"0 2 4",expected:"2.750",hint:"dx=(b-a)/n；每段面积=(f(x1)+f(x2))*dx/2.0。",starter:starter("    double a, b;\\n    int n;\\n    cin >> a >> b >> n;\\n    // 用梯形法逐段累加")},
 {name:"采样点积分",description:"给出 n 个等间距采样点的函数值，间距为 dx，使用相邻点的梯形面积估算总面积，输出两位小数。",input:"4 0.5\\n1 2 3 4",expected:"3.75",hint:"n 个点只有 n-1 个区间，循环 i<n-1。",starter:starter("    int n;\\n    double dx;\\n    cin >> n >> dx;\\n    double y[1005];\\n    // 读入 n 个函数值并按相邻点累加")}
 ],
+29:[
+{name:"去重后排序",description:"输入 n 个整数，输出去重后从小到大的所有数字。",input:"8\n3 1 3 2 1 5 2 4",expected:"1 2 3 4 5",hint:"排序后，相同数字会相邻，只输出第一次出现的位置。",starter:starter("    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    // 排序并去重输出")},
+{name:"第 k 小的数",description:"输入 n 个整数和 k，输出排序后第 k 小的数，k 从 1 开始。",input:"6 3\n8 2 5 1 9 4",expected:"4",hint:"排序后第 k 小对应下标 k-1。",starter:starter("    int n, k;\n    cin >> n >> k;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    // 排序后输出 a[k-1]")},
+{name:"按绝对值排序",description:"按绝对值从小到大排序，绝对值相同按数值从小到大输出。",input:"6\n-3 1 -1 2 3 -2",expected:"-1 1 -2 2 -3 3",hint:"比较器先比较 abs(x)，相等时比较 x。",starter:starter("    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    // 写比较器并调用 sort")}
+],
 30:[
 {name:"综合统计",description:"输入 n 个整数，输出正数个数、负数个数和所有数的和。",input:"6\n3 -2 0 5 -1 4",expected:"3 2 9",hint:"准备三个变量分别统计正数、负数和总和；0 不计入正负数。",starter:starter("    int n;\n    cin >> n;\n    int positive = 0, negative = 0;\n    long long sum = 0;\n    // 逐个读入并分类统计")},
 {name:"区间内数字计数",description:"输入 n 个整数和区间 [L,R]，输出区间内数字的个数以及这些数字的最大值。若没有数字，最大值输出 0。",input:"7 2 6\n1 6 3 8 2 7 5",expected:"4 6",hint:"先判断 x>=L && x<=R；计数器初始化为 0，最大值只在第一次命中时初始化。",starter:starter("    int n, L, R;\n    cin >> n >> L >> R;\n    int cnt = 0, best = 0;\n    // 读入每个数并处理区间条件")},
