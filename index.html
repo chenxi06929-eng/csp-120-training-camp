@@ -331,6 +331,11 @@ const dayProblemSets={
 {name:"连续数字块求和",description:"输入一个只含小写字母和数字的字符串，把每一段连续数字看成一个整数，输出所有数字块之和。",input:"a12bc3d045",expected:"60",hint:"遇到数字就 cur=cur*10+(ch-'0')；遇到字母先累加 cur，再清零；循环结束后还要补一次。",starter:starter("    string s;\\n    cin >> s;\\n    long long sum = 0, cur = 0;\\n    // 扫描字符串并处理数字块")},
 {name:"最长连续数字段",description:"输入一个只含小写字母和数字的字符串，输出最长连续数字段的长度；如果没有数字，输出 0。",input:"ab12c3456d7",expected:"4",hint:"current 记录当前连续数字长度，best 记录历史最大值；遇到字母时 current 清零。",starter:starter("    string s;\\n    cin >> s;\\n    int current = 0, best = 0;\\n    // 遍历字符串，更新 current 和 best")}
 ],
+35:[
+{name:"二进制位统计",description:"输入一个非负整数 n，输出它的二进制表示中 1 的个数。",input:"13",expected:"3",hint:"循环中用 n%2 取最低位，再用 n/=2 删除最低位；n=0 时答案为 0。",starter:starter("    long long n;\n    cin >> n;\n    int cnt = 0;\n    // 逐位统计二进制中的 1")},
+{name:"翻转二进制位",description:"输入一个非负整数 n，输出它的二进制表示中 0 和 1 的个数。二进制表示不补前导 0。",input:"10",expected:"1 2",hint:"先统计有效二进制位总数，再统计 1 的个数；0 的个数=总位数-1的个数。n=0 时二进制写作 0。",starter:starter("    long long n;\n    cin >> n;\n    // 处理 n=0，并统计有效二进制位")},
+{name:"两数异或判断",description:"输入两个非负整数 a、b，若它们的二进制表示在每一位都不同则输出 YES，否则输出 NO。",input:"5 2",expected:"NO",hint:"可以直接计算 a^b；如果结果等于所有参与位都为 1 的掩码，则每一位都不同。先写出几组小数手算。",starter:starter("    long long a, b;\n    cin >> a >> b;\n    // 先尝试用逐位比较的模拟方法完成")}
+],
 30:[
 {name:"综合统计",description:"输入 n 个整数，输出正数个数、负数个数和所有数的和。",input:"6\n3 -2 0 5 -1 4",expected:"3 2 9",hint:"准备三个变量分别统计正数、负数和总和；0 不计入正负数。",starter:starter("    int n;\n    cin >> n;\n    int positive = 0, negative = 0;\n    long long sum = 0;\n    // 逐个读入并分类统计")},
 {name:"区间内数字计数",description:"输入 n 个整数和区间 [L,R]，输出区间内数字的个数以及这些数字的最大值。若没有数字，最大值输出 0。",input:"7 2 6\n1 6 3 8 2 7 5",expected:"4 6",hint:"先判断 x>=L && x<=R；计数器初始化为 0，最大值只在第一次命中时初始化。",starter:starter("    int n, L, R;\n    cin >> n >> L >> R;\n    int cnt = 0, best = 0;\n    // 读入每个数并处理区间条件")},
@@ -402,6 +407,28 @@ function openDay(n){
  if(n===15){
   body.innerHTML="\n<p class=\"sub\">本关目标：拿到一道 T1 题时，先把题目拆成输入、输出、规则、数据范围和边界情况，再开始写代码。今天用银行家舍入规则练习把文字条件变成 if 判断。</p>\n<div class=\"lesson-box\"><h4>1. T1 读题先抓五件事</h4><ol><li><b>要算什么：</b>最后要求输出一个数、多个答案，还是字符串？</li><li><b>输入怎么排：</b>先读哪些数据？是每组交替输入，还是先读完一类再读另一类？</li><li><b>规则是什么：</b>把“如果……否则……”整理成分支条件。</li><li><b>数据范围多大：</b>决定用 int、long long、double，还是 string 保存。</li><li><b>输出有什么要求：</b>行数、空格、小数位数、末尾的 0 是否必须保留？</li></ol><p>例如《集合》明确说先输入全部 S，再输入全部 T；如果误以为 S、T 每组交替输入，后面的数据就会全部错位。</p></div>\n<div class=\"lesson-box\"><h4>2. 把文字规则整理成判断表</h4><p>银行家舍入的关键只有三种情况：</p><ul><li>b &lt; 5：两种方法都取 a。</li><li>b &gt; 5：两种方法都取 a+1。</li><li>b == 5：普通四舍五入取 a+1；银行家舍入看 a 的奇偶性，a 为偶数取 a，a 为奇数取 a+1。</li></ul><p>写代码前先列出分支，可以避免把 b==5 漏掉，或把奇偶判断写反。</p></div>\n<div class=\"lesson-box\"><h4>3. 边界测试不是随便挑几个数</h4><p>根据条件变化的位置，专门测试边界：</p><ul><li>b=4、b=5、b=6：检查分支交界。</li><li>a 为偶数、a 为奇数：检查银行家舍入的平局规则。</li><li>n=1：检查最少数据时循环是否正常。</li><li>查表距离相等：检查是否按题目要求选择较小的横坐标。</li><li>输出 0.500：检查是否误把字符串格式变成 0.5。</li></ul><p>测试点要围绕规则变化处设计，而不是只用普通数字。</p></div>\n<div class=\"lesson-box\"><h4>4. 可运行示例：先把舍入规则单独练熟</h4><p>为了暂时不被字符串拆分分散注意力，本例把整数部分 a 和小数位 b 分开输入。DAY19 再学习如何从 2026.5 这样的字符串中提取它们。</p><div class=\"code\">#include &lt;bits/stdc++.h&gt;\nusing namespace std;\n\nint main() {\n    int n;\n    cin &gt;&gt; n;\n    int ordinary[105], banker[105];\n\n    for (int i = 0; i &lt; n; i++) {\n        int a, b;\n        cin &gt;&gt; a &gt;&gt; b;\n\n        ordinary[i] = a;\n        if (b &gt;= 5) ordinary[i]++;\n\n        banker[i] = a;\n        if (b &gt; 5) banker[i]++;\n        else if (b == 5 &amp;&amp; a % 2 != 0) banker[i]++;\n    }\n\n    for (int i = 0; i &lt; n; i++) {\n        if (i) cout &lt;&lt; \" \";\n        cout &lt;&lt; ordinary[i];\n    }\n    cout &lt;&lt; endl;\n\n    for (int i = 0; i &lt; n; i++) {\n        if (i) cout &lt;&lt; \" \";\n        cout &lt;&lt; banker[i];\n    }\n    return 0;\n}</div><p><b>逐段理解：</b>先读 n；每轮读入一组 a、b；普通舍入只看 b 是否至少为 5；银行家舍入额外处理 b==5 且 a 为奇数的情况；最后按题目要求输出两行。两个数组都要在每个位置写入结果，不能只算其中一组。</p></div>\n<div class=\"lesson-box\"><h4>5. 把四道已分析的 T1 题映射到知识点</h4><ul><li><b>集合：</b>留意所有 S 与所有 T 的输入顺序；再判断集合本身和异或结果。</li><li><b>平衡数：</b>只统计最高位 1 到最低位，不把补位的前导 0 算进去。</li><li><b>银行家舍入：</b>重点检查 b==5，以及 a 的奇偶性。</li><li><b>流程规划：</b>先算总平均值和标准差，再计算 z，最后查最近点；距离相等选较小的 x，输出函数值时保留原来的三位小数。</li></ul><p>这些题都不是看到标题就套模板。先确认输入顺序、规则边界和输出格式，再决定用什么代码。</p></div>\n<div class=\"lesson-box\"><h4>6. 本关独立练习</h4><p><b>基础：</b>完成“银行家舍入规则模拟（整数输入版）”，输出普通舍入和银行家舍入两行结果。</p><p><b>进阶：</b>统计 n 组数据中，两种舍入结果不同的次数。重点检查 b 不等于 5、b 等于 5 且 a 为奇数、b 等于 5 且 a 为偶数三类。</p><p><b>挑战：</b>在严格递增的整数表格中，找到离 z 最近的横坐标；如果左右距离相同，选择较小值。先用整数练习，之后再迁移到 double。</p><p>题目样例和代码起始框已经放入今天的闯关列表，先独立完成，不要直接照抄课堂示例。</p></div>\n<div class=\"lesson-box\"><h4>7. 今天的 2 小时安排</h4><ul><li>20 分钟：整理 T1 读题五件事，画出银行家舍入判断表。</li><li>20 分钟：逐行跟踪示例代码，手算 b=4、5、6 和 a 奇偶两种情况。</li><li>60 分钟：独立完成基础、进阶、挑战三题；先写输入，再写判断，最后处理输出。</li><li>20 分钟：用边界数据测试，记录一次错误以及它为什么发生。</li></ul></div>\n<div class=\"lesson-box\"><h4>提交前自查</h4><ul><li>输入顺序是否和题面完全一致？有没有把分组输入误读成交替输入？</li><li>所有计数器是否初始化？数组是否只访问有效下标？</li><li>条件分支是否覆盖边界值，例如 4、5、6？</li><li>相等时的处理是否符合题目指定的优先规则？</li><li>输出行数、空格、小数位数和末尾 0 是否正确？</li><li>是否用最小数据量和边界数据做过测试？</li></ul></div>\n<button onclick=\"closeDayModal();showTab('editor')\">去代码实验室练习 →</button>";
  
+ } else if(n===35){ body.innerHTML=`<p class="sub">本关目标：把二进制和位运算题先拆成“逐位检查”的普通模拟，再逐步认识 XOR。今天不要求一上来写复杂位运算，先保证每一位、边界和 n=0 都处理正确。</p>
+<div class="lesson-box"><h4>1. 十进制转二进制：先会普通模板</h4><div class="code">string s = "";
+if (n == 0) s = "0";
+while (n &gt; 0) {
+    s = char(n % 2 + '0') + s;
+    n /= 2;
+}</div><p><code>n % 2</code> 取得最低位，转成字符后插到字符串前面；<code>n /= 2</code> 删除最低位。因为最低位最先取出来，所以要“插到前面”，不能直接追加到末尾。</p></div>
+<div class="lesson-box"><h4>2. 只统计二进制中的 1</h4><div class="code">int cnt = 0;
+while (n &gt; 0) {
+    if (n % 2 == 1) cnt++;
+    n /= 2;
+}</div><p>这就是最朴素的逐位模拟。输入 n=0 时循环不会执行，但答案本来就是 0，所以不需要额外加 1。</p></div>
+<div class="lesson-box"><h4>3. 比较两个数的每一位</h4><p>如果题目要求逐位判断，可以先把两个数转换成等长字符串，前面补 0，再从左到右比较。这样更容易看懂，也不容易把前导 0 的范围漏掉。</p><div class="code">while (a &gt; 0 || b &gt; 0) {
+    int bitA = a % 2;
+    int bitB = b % 2;
+    if (bitA == bitB) same = true;
+    a /= 2;
+    b /= 2;
+}</div><p>循环条件要写成“只要还有任意一边有位就继续”，不能只判断 a 或只判断 b。</p></div>
+<div class="lesson-box"><h4>4. XOR 先记住一个最实用的性质</h4><p><code>x ^ 0 = x</code>，相同的位异或得到 0，不同的位异或得到 1。初学时可以把它理解成“逐位比较是否不同”。如果位运算看着绕，先用上一节的普通模拟写对，再尝试替换成 XOR。</p></div>
+<div class="lesson-box"><h4>5. 今天的 2 小时安排</h4><ul><li>20 分钟：手算 0、1、2、5、10、13 的二进制表示。</li><li>20 分钟：逐行跟踪 n%2、n/=2 和字符串前插模板。</li><li>60 分钟：独立完成三题，先写普通模拟，再思考能否用 XOR 简化。</li><li>20 分钟：测试 n=0、两个数位数不同、最高位不同、两数完全相同。</li></ul><p>提交前检查：是否处理 n=0；是否误把二进制最低位顺序写反；循环是否在两边都处理完后才结束；计数器和布尔变量是否初始化。</p></div>
+<button onclick="closeDayModal();showTab('editor')">去代码实验室练习 →</button>`;
  } else if(n===34){ body.innerHTML=`<p class="sub">本关目标：把前面学过的循环、条件判断和浮点数计算组合起来，训练三类常见 T1 数学模拟：逐位拆分、按规则迭代、按距离选答案。重点不是背公式，而是把题目里的“每一步”翻译成稳定的代码。</p>
 <div class="lesson-box"><h4>1. 各位数字拆分</h4><div class="code">int sum = 0;
 while (n &gt; 0) {
